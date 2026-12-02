@@ -453,11 +453,11 @@ Item {
     // One raised cosine across the whole influence, same shape as the macOS
     // dock. The old curve held the neighbor flat, then dropped to rest in
     // half an icon, which reads as a snap when the cursor is followed live.
-    // Radius stops at 2 so the icon past the neighbor stays put.
+    // Radius stops at 4 icons.
     function influenceRadius() {
         if (!zoomNeighbors)
             return 0.75;
-        return Math.min(magnificationRadius(), 2);
+        return Math.min(magnificationRadius(), 4);
     }
 
     function magnificationBell(normalizedDistance) {
