@@ -26,6 +26,7 @@ Item {
     property bool widgetHovered: false
     property bool parabolicEnabled: true
     property int maxParabolicRise: 12
+    property int maxHopHeight: 12
     property bool shrinkDistant: false
     property real distantShrinkFactor: 0.8
     property bool antiClip: false
@@ -721,6 +722,7 @@ Item {
                 zoomDuration: taskListRoot.zoomDuration
                 parabolicEnabled: taskListRoot.parabolicEnabled
                 maxParabolicRise: taskListRoot.maxParabolicRise
+                maxHopHeight: taskListRoot.maxHopHeight
 
                 displayZoom: taskListRoot.zoomLayout.zooms[index] || 1.0
                 displayRise: taskListRoot.zoomLayout.rises[index] || 0

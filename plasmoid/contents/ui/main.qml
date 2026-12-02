@@ -30,6 +30,7 @@ PlasmoidItem {
     readonly property real neighborZoomFactor: Plasmoid.configuration.neighborZoomFactor
     readonly property bool parabolicEnabled: Plasmoid.configuration.parabolicEnabled
     readonly property int maxParabolicRise: Plasmoid.configuration.maxParabolicRise
+    readonly property int maxHopHeight: Plasmoid.configuration.maxHopHeight
 
     // Audio properties from config
     readonly property bool showAudioIndicator: Plasmoid.configuration.showAudioIndicator
@@ -301,6 +302,7 @@ PlasmoidItem {
             widgetHovered: widgetHoverHandler.hovered
             parabolicEnabled: root.parabolicEnabled
             maxParabolicRise: root.maxParabolicRise
+            maxHopHeight: root.maxHopHeight
             shrinkDistant: false
             distantShrinkFactor: 1.0
             antiClip: root.antiClip

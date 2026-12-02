@@ -22,3 +22,4 @@
 - [x] Research and add an animation when an app is triggered (e.g. a link opened from another app launches the browser): pulsing, a macOS-style bounce, or similar. Currently the only sign is the dot turning orange — Done: icons hop while demanding attention and while starting
 - [x] Research whether the dot under the active app should become a short line — Done: "Running indicator" style setting (dots / line for the active app / lines), groups included
 - [x] Research notification badges on icons (e.g. Discord's unread count), like Windows and Plasma's own task manager show — Done: optional `badges` plugin (Unity launcher API), see PLUGINS.md
+- [x] Icon jump (from attention or from launch) shouldn't depend on the "icon height" option. Either fix a value, or make a separate "jump height" option — Done: separate "Hop height" setting (0 = off)

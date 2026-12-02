@@ -102,7 +102,7 @@ Item {
 
     // Lands a hop taken over from a replaced starting icon
     function landHop(height) {
-        hopLanding.duration = Math.max(1, 500 * height / Math.max(1, maxParabolicRise));
+        hopLanding.duration = Math.max(1, 500 * height / Math.max(1, maxHopHeight));
         iconContainer.attentionJump = height;
         hopLanding.restart();
     }
@@ -116,6 +116,8 @@ Item {
     // Parabolic rise properties
     property bool parabolicEnabled: true
     property int maxParabolicRise: 12
+    // Attention/launch hop height; 0 is off
+    property int maxHopHeight: 12
 
     // Set by TaskList
     property real displayZoom: 1.0
@@ -373,10 +375,10 @@ Item {
 
         // Attention and launch animation: one smooth hop per second, looping
         SequentialAnimation {
-            running: (taskItem.isDemandingAttention && !taskItem.hovered) || taskItem.isStartup
+            running: taskItem.maxHopHeight > 0 && ((taskItem.isDemandingAttention && !taskItem.hovered) || taskItem.isStartup)
             loops: Animation.Infinite
             alwaysRunToEnd: true
-            NumberAnimation { target: iconContainer; property: "attentionJump"; to: taskItem.maxParabolicRise; duration: 500; easing.type: Easing.OutQuad }
+            NumberAnimation { target: iconContainer; property: "attentionJump"; to: taskItem.maxHopHeight; duration: 500; easing.type: Easing.OutQuad }
             NumberAnimation { target: iconContainer; property: "attentionJump"; to: 0; duration: 500; easing.type: Easing.InQuad }
             onStopped: iconContainer.attentionJump = 0
         }

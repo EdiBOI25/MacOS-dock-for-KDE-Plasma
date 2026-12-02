@@ -20,6 +20,7 @@ KCM.SimpleKCM {
     property real cfg_neighborZoomFactor: 1.1066666666666667
     property alias cfg_parabolicEnabled: parabolicEnabledCheck.checked
     property alias cfg_maxParabolicRise: parabolicRiseSlider.value
+    property alias cfg_maxHopHeight: hopHeightSlider.value
     property alias cfg_iconSpacing: iconSpacingSlider.value
     property alias cfg_fill: fillCheck.checked
     property alias cfg_antiClip: antiClipCheck.checked
@@ -163,6 +164,26 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Rise height:")
             QQC2.Label {
                 text: parabolicRiseSlider.value + " px"
+            }
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Attention and Launch Hop")
+        }
+
+        QQC2.Slider {
+            id: hopHeightSlider
+            Kirigami.FormData.label: i18n("Hop height:")
+            from: 0
+            to: antiClipCheck.checked ? 18 : 12
+            stepSize: 1
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Hop height:")
+            QQC2.Label {
+                text: hopHeightSlider.value > 0 ? hopHeightSlider.value + " px" : i18n("Off")
             }
         }
 

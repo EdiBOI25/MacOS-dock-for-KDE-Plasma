@@ -114,6 +114,12 @@
       <label>Maximum rise height in pixels for parabolic effect.</label>
       <default>18</default>
     </entry>
+    <entry name="maxHopHeight" type="Int">
+      <label>Height in pixels of the attention and launch hop; 0 turns it off.</label>
+      <default>12</default>
+      <min>0</min>
+      <max>18</max>
+    </entry>
 
     <entry name="keepPanelBackground" type="Bool">
       <label>Whether to keep Plasma's panel background and shadow while the dock masks its own region, instead of leaving it to a compositor effect.</label>
