@@ -489,20 +489,16 @@ Item {
         return maxParabolicRise * magnificationBell(normalizedDistance);
     }
 
-    // Neighbors ease aside across the same hump as the zoom. The icon under
-    // the cursor and anything past the hump stay on their resting slot.
-    function localShiftOf(index, visualZoom, cursor) {
-        if (!growingDock)
-            return 0;
-        var center = (index + 0.5) * cellSize;
-        var delta = center - cursor;
-        var nd = Math.abs(delta) / cellSize;
-        var maxDist = influenceRadius();
-        if (nd >= maxDist || nd < 0.001)
-            return 0;
-        var window = Math.sin(Math.PI * nd / maxDist);
-        var extra = cellSize * (visualZoom - 1);
-        return (delta >= 0 ? 1 : -1) * extra * 0.5 * window;
+    // Icon shifts: each moves by the growth between it and the anchor
+    function shiftsOf(zooms, cursor) {
+        var shifts = [];
+        var before = growingDock ? -leadingGrowthOf(zooms, cursor) : 0;
+        for (var index = 0; index < zooms.length; index++) {
+            var extra = growingDock ? cellSize * (zooms[index] - 1) : 0;
+            shifts.push(before + extra / 2);
+            before += extra;
+        }
+        return shifts;
     }
 
     // Growth before the cursor, so the icon under it stays put
@@ -520,7 +516,6 @@ Item {
 
     readonly property var zoomLayout: {
         var zooms = [];
-        var shifts = [];
         var rises = [];
         var count = taskRepeater.count;
         var cursor = pointerCursor;
@@ -530,9 +525,7 @@ Item {
             var normalizedDistance = Math.abs(cursor - (index + 0.5) * cellSize) / cellSize;
             rises.push((parabolicEnabled ? maxParabolicRise * magnificationBell(normalizedDistance) : 0) * zoomStrength);
         }
-        for (var shiftIndex = 0; shiftIndex < count; shiftIndex++) {
-            shifts.push(localShiftOf(shiftIndex, zooms[shiftIndex], cursor));
-        }
+        var shifts = shiftsOf(zooms, cursor);
         return {
             zooms: zooms,
             shifts: shifts,
@@ -609,6 +602,11 @@ Item {
         }
     }
 
+    // Whether a local point along the dock is over the resting row
+    function pointerOnRow(along) {
+        return along >= pinnedCenter && along <= pinnedCenter + restLength;
+    }
+
     function restIndexAtCursor() {
         return Math.floor(pointerTarget / cellSize);
     }
@@ -665,7 +663,7 @@ Item {
                 required property var model
                 required property int index
 
-                // Resting slot. Far icons do not read the cursor, so they cannot drift.
+                // Resting slot plus the row push
                 readonly property real rowShift: taskListRoot.pinnedCenter
                 readonly property real slotStart: rowShift + index * taskListRoot.cellSize + (taskListRoot.zoomLayout.shifts[index] || 0)
                 readonly property real slotLength: taskListRoot.cellSize
@@ -827,6 +825,11 @@ Item {
             onClicked: function(mouse) { mouse.accepted = false; }
 
             onPositionChanged: function(mouse) {
+                if (!taskListRoot.dragInProgress && !taskListRoot.pointerOnRow(taskListRoot.vertical ? mouse.y : mouse.x)) {
+                    if (taskListRoot.mouseInArea)
+                        taskListRoot.resetHoverState();
+                    return;
+                }
                 taskListRoot.mouseMovedRecently = true;
                 activityTimer.restart();
                 leaveTimer.stop();

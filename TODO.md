@@ -24,3 +24,4 @@
 - [x] Research notification badges on icons (e.g. Discord's unread count), like Windows and Plasma's own task manager show — Done: optional `badges` plugin (Unity launcher API), see PLUGINS.md
 - [x] Icon jump (from attention or from launch) shouldn't depend on the "icon height" option. Either fix a value, or make a separate "jump height" option — Done: separate "Hop height" setting (0 = off)
 - [x] The "neighbor zoom" barely affects the left and right icons only. On MacOS, more icons are affected by the zoom. Research whether this is possible and worth it. — Done: zoom curve now reaches up to 4 icons; raise Neighbor scale for a wider spread
+- [x] On MacOS, hovering over the first icon (the left icon), already pushes all of its right neighbors and extends the panel to the right. Vice-versa also happens (last icon, push neighbors towards left). Research whether this is possible and worth it. — Done: magnified icons push the whole row
