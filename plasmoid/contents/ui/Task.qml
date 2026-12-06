@@ -375,7 +375,7 @@ Item {
 
         // Attention and launch animation: one smooth hop per second, looping
         SequentialAnimation {
-            running: taskItem.maxHopHeight > 0 && ((taskItem.isDemandingAttention && !taskItem.hovered) || taskItem.isStartup)
+            running: taskItem.maxHopHeight > 0 && (taskItem.isDemandingAttention || taskItem.isStartup)
             loops: Animation.Infinite
             alwaysRunToEnd: true
             NumberAnimation { target: iconContainer; property: "attentionJump"; to: taskItem.maxHopHeight; duration: 500; easing.type: Easing.OutQuad }
